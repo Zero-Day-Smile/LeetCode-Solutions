@@ -1,10 +1,8 @@
 class Solution:
     def canJump(self, nums: list[int]) -> bool:
-        g=0
-        for n in nums:
-            if g<0:
+        reach = 0
+        for i in range(len(nums)):
+            if i > reach:
                 return False
-            elif n>g:
-                g=n
-            g-=1
+            reach = max(reach, i + nums[i])
         return True
